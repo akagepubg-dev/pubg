@@ -67,9 +67,9 @@ class CreateVideoView(View):
 
 class FileView(View):
     def get(self, request):
-        file = File.objects.all()
+        files = File.objects.all()
         return render(request, 'file/file.html', {
-            'file': file
+            'files': files
         })
 
 class CreateFileView(View):
@@ -92,9 +92,9 @@ class CreateFileView(View):
 
 class PhotoView(View):
     def get(self, request):
-        photo = Photo.objects.all()
+        photos = Photo.objects.all()
         return render(request, 'photo/photo.html', {
-            'photo': photo
+            'photos': photos
         })
 
 

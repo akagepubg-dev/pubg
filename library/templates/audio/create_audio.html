@@ -1,21 +1,145 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Create Audio</title>
-</head>
-<body>
-<h1>
-    yangi qo'shiq qo'shing!
-</h1>
-<form method="post" enctype="multipart/form-data">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button>
-        post
-    </button>
-</form>
 
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #090909, #191919, #17102b);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: #202020;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #444;
+            box-shadow: 0 10px 40px #0008;
+        }
+
+        .icon {
+            font-size: 65px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #c084fc;
+            margin-bottom: 30px;
+            font-size: 27px;
+        }
+
+        form p {
+            margin-bottom: 20px;
+            color: #ddd;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            background: #111;
+            border: 1px solid #555;
+            border-radius: 10px;
+            color: white;
+            outline: none;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #c084fc;
+        }
+
+        input[type="file"] {
+            padding: 12px;
+            cursor: pointer;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .post {
+            background: linear-gradient(90deg, #8e44ad, #c039d3);
+            margin-top: 15px;
+        }
+
+        .back {
+            display: block;
+            text-decoration: none;
+            text-align: center;
+            background: #333;
+            padding: 14px;
+            border-radius: 25px;
+            color: white;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        button:hover, .back:hover {
+            transform: scale(1.04);
+            opacity: 0.85;
+        }
+
+        .description {
+            text-align: center;
+            color: #999;
+            margin-bottom: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="icon">🎵</div>
+
+    <h1>Yangi qo'shiq qo'shing!</h1>
+
+    <p class="description">
+        Sevimli musiqangizni yuklang
+    </p>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="post">
+            🎧 Qo'shiqni yuklash
+        </button>
+    </form>
+
+    <a href="{% url 'audio' %}" class="back">
+        ⬅ Orqaga qaytish
+    </a>
+
+</div>
 
 </body>
 </html>

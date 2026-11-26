@@ -1,28 +1,185 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Videos</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #090909, #191919, #170d18);
+            color: white;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            padding: 35px 15px;
+            background: #111;
+            border-bottom: 1px solid #333;
+        }
+
+        header h1 {
+            color: #ff5252;
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #aaa;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .videos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            list-style: none;
+        }
+
+        .video-card {
+            background: #202020;
+            padding: 20px;
+            border-radius: 18px;
+            border: 1px solid #333;
+            transition: 0.3s;
+        }
+
+        .video-card:hover {
+            transform: translateY(-7px);
+            border-color: #ff5252;
+            box-shadow: 0 10px 25px #ff525222;
+        }
+
+        .video-card h3 {
+            margin-bottom: 15px;
+            color: #fff;
+            font-size: 20px;
+        }
+
+        video {
+            width: 100%;
+            border-radius: 12px;
+            background: black;
+        }
+
+        .no-video {
+            color: #ff7777;
+            padding: 20px;
+            background: #301818;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .buttons {
+            text-align: center;
+            margin-top: 35px;
+        }
+
+        button {
+            border: none;
+            padding: 14px 25px;
+            border-radius: 25px;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin: 8px;
+        }
+
+        button:hover {
+            transform: scale(1.06);
+            opacity: 0.85;
+        }
+
+        .new-video {
+            background: linear-gradient(90deg, #e74c3c, #ff1744);
+        }
+
+        .home {
+            background: #333;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+            border-top: 1px solid #333;
+            margin-top: 40px;
+        }
+    </style>
 </head>
+
 <body>
-<ul>
-    {% for i in videos %}
-        <li>
-                {{ i.matn }}
-    {% if i.video %}
-        <video width="320" controls>
-            <source src="{{ i.video.url }}">
-        </video>
-    {% else %}
-        <span>video mavjud emas</span>
-    {% endif %}
+
+<header>
+    <h1>🎬 MY VIDEOS</h1>
+    <p>Sevimli videolaringizni shu yerda tomosha qiling!</p>
+</header>
+
+<div class="container">
+
+    <ul class="videos">
+
+        {% for i in videos %}
+        <li class="video-card">
+
+            <h3>{{ i.matn }}</h3>
+
+            {% if i.video %}
+                <video controls>
+                    <source src="{{ i.video.url }}">
+                    Brauzeringiz videoni qo'llab-quvvatlamaydi.
+                </video>
+            {% else %}
+                <div class="no-video">
+                    ⚠️ Video mavjud emas
+                </div>
+            {% endif %}
+
         </li>
-{% endfor %}
-</ul>
-<form action="{% url 'create_video' %}">
-    <button>
-        new video
-    </button>
-</form>
+        {% empty %}
+        <li class="video-card">
+            Hozircha videolar mavjud emas.
+        </li>
+        {% endfor %}
+
+    </ul>
+
+    <div class="buttons">
+
+        <form action="{% url 'create_video' %}">
+            <button class="new-video">
+                ➕ Yangi video qo'shish
+            </button>
+        </form>
+
+        <a href="{% url 'home' %}">
+            <button class="home">
+                🏠 Asosiy oynaga qaytish
+            </button>
+        </a>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 MY MEDIA | Barcha huquqlar himoyalangan
+</footer>
+
 </body>
 </html>

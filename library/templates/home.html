@@ -3,45 +3,159 @@
 <html lang="uz">
 <head>
     <meta charset="UTF-8">
-    <title>Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Media</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #090909, #191919, #101025);
+            color: white;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            padding: 35px 15px;
+            background: #111;
+            border-bottom: 1px solid #333;
+        }
+
+        header h1 {
+            font-size: 38px;
+            color: #00e5ff;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #aaa;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #202020;
+            padding: 35px 20px;
+            border-radius: 18px;
+            text-align: center;
+            border: 1px solid #333;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: #00e5ff;
+            box-shadow: 0 10px 30px #00e5ff22;
+        }
+
+        .icon {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            margin-bottom: 15px;
+            font-size: 23px;
+        }
+
+        .card p {
+            color: #aaa;
+            margin-bottom: 25px;
+        }
+
+        button {
+            border: none;
+            padding: 13px 25px;
+            border-radius: 25px;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.08);
+            opacity: 0.85;
+        }
+
+        .music { background: #9b59b6; }
+        .video { background: #e74c3c; }
+        .file { background: #2980b9; }
+        .photo { background: #e67e22; }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+            border-top: 1px solid #333;
+        }
+    </style>
 </head>
+
 <body>
 
-<h1>Music ga xush kelibsiz!!!</h1>
+<header>
+    <h1>MY MEDIA</h1>
+    <p>Sevimli musiqalaringiz, videolaringiz va rasmlaringiz bir joyda!</p>
+</header>
 
-<form action="{% url 'audio' %}">
-    <button type="submit">Audiolarni ko'rish</button>
-</form>
+<div class="container">
 
-<br>
+    <div class="card">
+        <div class="icon">🎵</div>
+        <h2>Music</h2>
+        <p>Sevimli audiolaringizni tinglang.</p>
+        <form action="{% url 'audio' %}">
+            <button class="music">Audiolarni ko'rish</button>
+        </form>
+    </div>
 
-<h1>
-   Video ga xush kelibsiz
-</h1>
+    <div class="card">
+        <div class="icon">🎬</div>
+        <h2>Video</h2>
+        <p>Qiziqarli videolarni tomosha qiling.</p>
+        <form action="{% url 'video' %}">
+            <button class="video">Videolarni ko'rish</button>
+        </form>
+    </div>
 
-<form action="{% url 'video' %}">
-    <button type="submit">Videolarni ko'rish</button>
-</form>
+    <div class="card">
+        <div class="icon">📁</div>
+        <h2>Files</h2>
+        <p>Kerakli fayllaringizni ko'ring.</p>
+        <form action="{% url 'file' %}">
+            <button class="file">Fayllarni ko'rish</button>
+        </form>
+    </div>
 
-<br>
+    <div class="card">
+        <div class="icon">📸</div>
+        <h2>Photo</h2>
+        <p>Chiroyli rasmlarni tomosha qiling.</p>
+        <form action="{% url 'photo' %}">
+            <button class="photo">Rasmlarni ko'rish</button>
+        </form>
+    </div>
 
-<h1>
-    File ga xush kelib siz
-</h1>
+</div>
 
-<form action="{% url 'file' %}">
-    <button type="submit">Fayllarni ko'rish</button>
-</form>
-
-<br>
-
-<h1>
-    Photo ga xush kelibsiz
-</h1>
-
-<form action="{% url 'photo' %}">
-    <button type="submit">Photoni ko'rish</button>
-</form>
+<footer>
+    © 2026 MY MEDIA | Barcha huquqlar himoyalangan
+</footer>
 
 </body>
 </html>
