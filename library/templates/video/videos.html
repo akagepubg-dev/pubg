@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Videos</title>
+</head>
+<body>
+<ul>
+    {% for i in videos %}
+        <li>
+                {{ i.matn }}
+    {% if i.video %}
+        <video width="320" controls>
+            <source src="{{ i.video.url }}">
+        </video>
+    {% else %}
+        <span>video mavjud emas</span>
+    {% endif %}
+        </li>
+{% endfor %}
+</ul>
+<form action="{% url 'create_video' %}">
+    <button>
+        new video
+    </button>
+</form>
+</body>
+</html>

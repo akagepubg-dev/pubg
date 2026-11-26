@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Create File</title>
+
+    <style>
+        body {
+            background: #111;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        form {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 25px;
+            background: #222;
+            border-radius: 12px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        button {
+            background: #e1306c;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<form method="post" enctype="multipart/form-data">
+
+    {% csrf_token %}
+
+    <h1>Yangi fayl yuklash</h1>
+
+    {{ form.as_p }}
+
+    <button type="submit">Faylni saqlash</button>
+
+</form>
+
+</body>
+</html>

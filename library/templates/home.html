@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+</head>
+<body>
+
+<h1>Music ga xush kelibsiz!!!</h1>
+
+<form action="{% url 'audio' %}">
+    <button type="submit">Audiolarni ko'rish</button>
+</form>
+
+<br>
+
+<h1>
+   Video ga xush kelibsiz
+</h1>
+
+<form action="{% url 'video' %}">
+    <button type="submit">Videolarni ko'rish</button>
+</form>
+
+<br>
+
+<h1>
+    File ga xush kelib siz
+</h1>
+
+<form action="{% url 'file' %}">
+    <button type="submit">Fayllarni ko'rish</button>
+</form>
+
+<br>
+
+<h1>
+    Photo ga xush kelibsiz
+</h1>
+
+<form action="{% url 'photo' %}">
+    <button type="submit">Photoni ko'rish</button>
+</form>
+
+</body>
+</html>

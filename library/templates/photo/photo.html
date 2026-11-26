@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Photos</title>
+
+    <style>
+        body {
+            background: #111;
+            color: white;
+            font-family: Arial;
+            padding: 25px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .photo-card {
+            background: #222;
+            padding: 15px;
+            margin: 20px auto;
+            max-width: 400px;
+            border-radius: 12px;
+        }
+
+        img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #e1306c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Barcha rasmlar ro'yxati</h1>
+
+{% for i in photos %}
+    <div class="photo-card">
+        <h2>{{ i.title }}</h2>
+
+        {% if i.photo %}
+            <img src="{{ i.photo.url }}" alt="{{ i.title }}">
+        {% else %}
+            <p>Rasm yuklanmagan!</p>
+        {% endif %}
+    </div>
+{% empty %}
+    <p>Hozircha rasmlar yo'q!</p>
+{% endfor %}
+
+<form action="{% url 'create_photo' %}">
+    <button type="submit">+ New Photo</button>
+</form>
+
+</body>
+</html>

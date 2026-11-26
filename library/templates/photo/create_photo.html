@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Photo</title>
+
+    <style>
+        body {
+            background: #111;
+            color: white;
+            font-family: Arial;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: 50px auto;
+            padding: 25px;
+            background: #222;
+            border-radius: 15px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        button {
+            background: #e1306c;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Yangi rasm yuklash</h1>
+
+    <form method="POST"
+          action="{% url 'create_photo' %}"
+          enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Rasmni saqlash</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

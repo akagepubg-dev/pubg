@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Files</title>
+</head>
+<body>
+
+<h1>Barcha fayllar ro'yxati</h1>
+
+{% for i in files %}
+    <h3>{{ i.title }}</h3>
+
+    {% if i.file %}
+        <a href="{{ i.file.url }}" download>
+            Faylni yuklab olish
+        </a>
+    {% endif %}
+
+    <hr>
+{% empty %}
+    <p>Hozircha fayllar yo'q!</p>
+{% endfor %}
+
+<form action="{% url 'create_file' %}">
+    <button type="submit">New file</button>
+</form>
+
+</body>
+</html>
