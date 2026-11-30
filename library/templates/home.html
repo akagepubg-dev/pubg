@@ -1,153 +1,106 @@
 
-<!DOCTYPE html>
-<html lang="uz">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Media</title>
+{% extends 'base.html' %}
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+{% block title %}Home{% endblock %}
 
-        body {
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #090909, #191919, #101025);
-            color: white;
-            min-height: 100vh;
-        }
+{% block content %}
 
-        header {
-            text-align: center;
-            padding: 35px 15px;
-            background: #111;
-            border-bottom: 1px solid #333;
-        }
+<style>
+    .home-container {
+        max-width: 700px;
+        margin: 60px auto;
+        padding: 30px;
+        text-align: center;
+    }
 
-        header h1 {
-            font-size: 38px;
-            color: #00e5ff;
-            margin-bottom: 10px;
-        }
+    .home-container h1 {
+        color: #ff5252;
+        font-size: 28px;
+        margin-bottom: 15px;
+    }
 
-        header p {
-            color: #aaa;
-            font-size: 16px;
-        }
+    .home-container p {
+        color: #aaa;
+        margin-bottom: 35px;
+    }
 
-        .container {
-            max-width: 1100px;
-            margin: 50px auto;
-            padding: 20px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 25px;
-        }
+    .media-card {
+        background: #202020;
+        padding: 25px;
+        margin-bottom: 20px;
+        border: 1px solid #444;
+        border-radius: 18px;
+        transition: 0.3s;
+    }
 
-        .card {
-            background: #202020;
-            padding: 35px 20px;
-            border-radius: 18px;
-            text-align: center;
-            border: 1px solid #333;
-            transition: 0.3s;
-        }
+    .media-card:hover {
+        transform: translateY(-5px);
+        border-color: #ff5252;
+        box-shadow: 0 8px 20px #ff525222;
+    }
 
-        .card:hover {
-            transform: translateY(-10px);
-            border-color: #00e5ff;
-            box-shadow: 0 10px 30px #00e5ff22;
-        }
+    .media-card h2 {
+        color: white;
+        margin-bottom: 18px;
+    }
 
-        .icon {
-            font-size: 55px;
-            margin-bottom: 20px;
-        }
+    .media-card button {
+        width: 100%;
+        padding: 13px;
+        border: none;
+        border-radius: 25px;
+        background: linear-gradient(90deg, #e74c3c, #ff1744);
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
 
-        .card h2 {
-            margin-bottom: 15px;
-            font-size: 23px;
-        }
+    .media-card button:hover {
+        transform: scale(1.04);
+        opacity: 0.85;
+    }
 
-        .card p {
-            color: #aaa;
-            margin-bottom: 25px;
-        }
+    footer {
+        text-align: center;
+        color: #777;
+        padding: 25px;
+        border-top: 1px solid #333;
+        margin-top: 30px;
+    }
+</style>
 
-        button {
-            border: none;
-            padding: 13px 25px;
-            border-radius: 25px;
-            color: white;
-            font-size: 15px;
-            cursor: pointer;
-            transition: 0.3s;
-        }
+<div class="home-container">
 
-        button:hover {
-            transform: scale(1.08);
-            opacity: 0.85;
-        }
+    <h1>🎬 MY MEDIA</h1>
 
-        .music { background: #9b59b6; }
-        .video { background: #e74c3c; }
-        .file { background: #2980b9; }
-        .photo { background: #e67e22; }
+    <p>Media saytimizga xush kelibsiz!</p>
 
-        footer {
-            text-align: center;
-            padding: 25px;
-            color: #777;
-            border-top: 1px solid #333;
-        }
-    </style>
-</head>
-
-<body>
-
-<header>
-    <h1>MY MEDIA</h1>
-    <p>Sevimli musiqalaringiz, videolaringiz va rasmlaringiz bir joyda!</p>
-</header>
-
-<div class="container">
-
-    <div class="card">
-        <div class="icon">🎵</div>
-        <h2>Music</h2>
-        <p>Sevimli audiolaringizni tinglang.</p>
+    <div class="media-card">
+        <h2>🎵 Music</h2>
         <form action="{% url 'audio' %}">
-            <button class="music">Audiolarni ko'rish</button>
+            <button type="submit">Audiolarni ko'rish</button>
         </form>
     </div>
 
-    <div class="card">
-        <div class="icon">🎬</div>
-        <h2>Video</h2>
-        <p>Qiziqarli videolarni tomosha qiling.</p>
+    <div class="media-card">
+        <h2>🎥 Video</h2>
         <form action="{% url 'video' %}">
-            <button class="video">Videolarni ko'rish</button>
+            <button type="submit">Videolarni ko'rish</button>
         </form>
     </div>
 
-    <div class="card">
-        <div class="icon">📁</div>
-        <h2>Files</h2>
-        <p>Kerakli fayllaringizni ko'ring.</p>
+    <div class="media-card">
+        <h2>📁 File</h2>
         <form action="{% url 'file' %}">
-            <button class="file">Fayllarni ko'rish</button>
+            <button type="submit">Fayllarni ko'rish</button>
         </form>
     </div>
 
-    <div class="card">
-        <div class="icon">📸</div>
-        <h2>Photo</h2>
-        <p>Chiroyli rasmlarni tomosha qiling.</p>
+    <div class="media-card">
+        <h2>🖼️ Photo</h2>
         <form action="{% url 'photo' %}">
-            <button class="photo">Rasmlarni ko'rish</button>
+            <button type="submit">Photolarni ko'rish</button>
         </form>
     </div>
 
@@ -157,5 +110,4 @@
     © 2026 MY MEDIA | Barcha huquqlar himoyalangan
 </footer>
 
-</body>
-</html>
+{% endblock %}

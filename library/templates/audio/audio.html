@@ -1,102 +1,80 @@
 
-<!DOCTYPE html>
-<html lang="uz">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Audio</title>
+{% extends "base.html" %}
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+{% block title %}Audio{% endblock %}
 
-        body {
-            margin: 0;
-            padding: 30px;
-            background: #111;
-            color: white;
-            font-family: Arial, sans-serif;
-        }
+{% block content %}
 
-        h1 {
-            text-align: center;
-            margin-bottom: 30px;
-        }
+<style>
+    body {
+        background: #111;
+        color: white;
+        font-family: Arial;
+        padding: 30px;
+    }
 
-        .audio-list {
-            max-width: 700px;
-            margin: auto;
-        }
+    h1 {
+        text-align: center;
+    }
 
-        .audio-card {
-            background: #222;
-            padding: 20px;
-            margin-bottom: 18px;
-            border-radius: 15px;
-        }
+    .audio-list {
+        max-width: 700px;
+        margin: auto;
+    }
 
-        .audio-card h2 {
-            margin-top: 0;
-            font-size: 20px;
-        }
+    .audio-card {
+        background: #222;
+        padding: 20px;
+        margin: 18px 0;
+        border-radius: 15px;
+    }
 
-        audio {
-            width: 100%;
-        }
+    audio {
+        width: 100%;
+    }
 
-        .new-post {
-            display: block;
-            margin: 25px auto;
-            padding: 12px 25px;
-            background: #e1306c;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 16px;
-        }
-    </style>
-</head>
+    button {
+        padding: 12px 25px;
+        background: #e1306c;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+</style>
 
-<body>
+<h1>Barcha audio lar ro'yxati</h1>
 
-    <h1>Barcha audio lar ro'yxati</h1>
+<div class="audio-list">
 
-    <div class="audio-list">
+    {% for i in audios %}
 
-        {% for i in audios %}
-            <div class="audio-card">
+        <div class="audio-card">
+            <h2>{{ i.title }}</h2>
 
-                <h2>{{ i.title }}</h2>
+            {% if i.audio %}
+                <audio controls preload="metadata">
+                    <source src="{{ i.audio.url }}" type="audio/mpeg">
+                </audio>
+            {% else %}
+                <p>Qo'shiq yuklanmagan!</p>
+            {% endif %}
+        </div>
 
-                {% if i.audio %}
-                    <audio controls preload="metadata">
-                        <source src="{{ i.audio.url }}" type="audio/mpeg">
-                    </audio>
-                {% else %}
-                    <p>Qo'shiq yuklanmagan!</p>
-                {% endif %}
+    {% empty %}
+        <p>Hozircha audio mavjud emas.</p>
+    {% endfor %}
 
-            </div>
-        {% empty %}
-            <p>Hozircha audio mavjud emas.</p>
-        {% endfor %}
+    <form action="{% url 'create_audio' %}">
+        <button type="submit">+ New post</button>
+    </form>
 
-        <form action="{% url 'create_audio' %}">
-            <button class="new-post" type="submit">
-                + New post
-            </button>
-        </form>
+    <br>
 
-    </div>
+    <a href="{% url 'home' %}">
+        <button>Orqaga</button>
+    </a>
 
-<a href="{% url 'home' %}">
-    <button>
-        orqaga
-    </button>
-</a>
+</div>
 
-
-</body>
-</html>
+{% endblock %}

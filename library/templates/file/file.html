@@ -1,148 +1,58 @@
 
-<!DOCTYPE html>
-<html lang="uz">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Files</title>
+{% extends "base.html" %}
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+{% block title %}My Files{% endblock %}
 
-        body {
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #090909, #191919, #101b2b);
-            color: white;
-            min-height: 100vh;
-        }
+{% block content %}
 
-        header {
-            text-align: center;
-            padding: 35px 15px;
-            background: #111;
-            border-bottom: 1px solid #333;
-        }
+<style>
+    body {
+        background: #111;
+        color: white;
+        font-family: Arial;
+    }
 
-        header h1 {
-            color: #3498db;
-            font-size: 35px;
-            margin-bottom: 10px;
-        }
+    .container {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 20px;
+    }
 
-        header p {
-            color: #aaa;
-        }
+    .files-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
 
-        .container {
-            max-width: 1000px;
-            margin: 40px auto;
-            padding: 20px;
-        }
+    .file-card, .empty {
+        background: #222;
+        padding: 25px;
+        border-radius: 15px;
+    }
 
-        .files-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-        }
+    img {
+        width: 100%;
+    }
 
-        .file-card {
-            background: #202020;
-            padding: 25px;
-            border-radius: 18px;
-            border: 1px solid #333;
-            transition: 0.3s;
-        }
+    button, .download {
+        background: #3498db;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        text-decoration: none;
+    }
 
-        .file-card:hover {
-            transform: translateY(-7px);
-            border-color: #3498db;
-            box-shadow: 0 10px 25px #3498db22;
-        }
-
-        .file-icon {
-            font-size: 45px;
-            margin-bottom: 15px;
-        }
-
-        .file-card h3 {
-            font-size: 21px;
-            margin-bottom: 20px;
-            color: white;
-            word-break: break-word;
-        }
-
-        .download {
-            display: block;
-            text-decoration: none;
-            text-align: center;
-            background: linear-gradient(90deg, #2980b9, #3498db);
-            color: white;
-            padding: 12px;
-            border-radius: 25px;
-            transition: 0.3s;
-        }
-
-        .download:hover {
-            transform: scale(1.04);
-            opacity: 0.85;
-        }
-
-        .empty {
-            text-align: center;
-            background: #202020;
-            padding: 30px;
-            border-radius: 15px;
-            color: #aaa;
-        }
-
-        .buttons {
-            text-align: center;
-            margin-top: 35px;
-        }
-
-        button {
-            border: none;
-            padding: 14px 25px;
-            border-radius: 25px;
-            color: white;
-            font-size: 15px;
-            cursor: pointer;
-            transition: 0.3s;
-            margin: 8px;
-        }
-
-        button:hover {
-            transform: scale(1.06);
-            opacity: 0.85;
-        }
-
-        .new-file {
-            background: linear-gradient(90deg, #2980b9, #3498db);
-        }
-
-        .home {
-            background: #333;
-        }
-
-        footer {
-            text-align: center;
-            padding: 25px;
-            color: #777;
-            border-top: 1px solid #333;
-            margin-top: 40px;
-        }
-    </style>
-</head>
-
-<body>
+    .buttons {
+        text-align: center;
+        margin: 30px;
+    }
+</style>
 
 <header>
-    <h1>📁 MY FILES</h1>
-    <p>Barcha fayllaringiz bir joyda!</p>
+    <h1 align="center">📁 MY FILES</h1>
+    <p align="center">Barcha fayllaringiz bir joyda!</p>
 </header>
 
 <div class="container">
@@ -152,53 +62,41 @@
         {% for i in files %}
 
         <div class="file-card">
-
-            <div class="file-icon">📄</div>
-
-            <h3>{{ i.title }}</h3>
+            <h3>📄 {{ i.title }}</h3>
 
             {% if i.file %}
                 <a href="{{ i.file.url }}" download class="download">
                     ⬇ Faylni yuklab olish
                 </a>
             {% else %}
-                <p style="color: #ff7777;">Fayl mavjud emas!</p>
+                <p>Fayl mavjud emas!</p>
             {% endif %}
-
         </div>
 
         {% empty %}
-
-        <div class="empty">
-            <h2>📂</h2>
-            <p>Hozircha fayllar yo'q!</p>
-        </div>
-
+            <div class="empty">
+                Hozircha fayllar yo'q!
+            </div>
         {% endfor %}
 
     </div>
 
     <div class="buttons">
 
-        <form action="{% url 'create_file' %}">
-            <button type="submit" class="new-file">
-                ➕ Yangi fayl qo'shish
-            </button>
-        </form>
+        <a href="{% url 'create_file' %}">
+            <button>➕ Yangi fayl qo'shish</button>
+        </a>
 
         <a href="{% url 'home' %}">
-            <button class="home">
-                🏠 Asosiy oynaga qaytish
-            </button>
+            <button>🏠 Asosiy oyna</button>
         </a>
 
     </div>
 
 </div>
 
-<footer>
-    © 2026 MY MEDIA | Barcha huquqlar himoyalangan
+<footer align="center">
+    © 2026 MY MEDIA
 </footer>
 
-</body>
-</html>
+{% endblock %}

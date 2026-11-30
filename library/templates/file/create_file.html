@@ -1,42 +1,39 @@
 
-<!DOCTYPE html>
-<html lang="uz">
-<head>
-    <meta charset="UTF-8">
-    <title>Create File</title>
+{% extends "base.html" %}
 
-    <style>
-        body {
-            background: #111;
-            color: white;
-            font-family: Arial, sans-serif;
-            padding: 30px;
-        }
+{% block title %}Create File{% endblock %}
 
-        form {
-            max-width: 500px;
-            margin: 50px auto;
-            padding: 25px;
-            background: #222;
-            border-radius: 12px;
-        }
+{% block content %}
 
-        h1 {
-            text-align: center;
-        }
+<style>
+    body {
+        background: #111;
+        color: white;
+        font-family: Arial, sans-serif;
+        padding: 30px;
+    }
 
-        button {
-            background: #e1306c;
-            color: white;
-            padding: 12px 25px;
-            border: none;
-            border-radius: 7px;
-            cursor: pointer;
-        }
-    </style>
-</head>
+    form {
+        max-width: 500px;
+        margin: 50px auto;
+        padding: 25px;
+        background: #222;
+        border-radius: 12px;
+    }
 
-<body>
+    h1 {
+        text-align: center;
+    }
+
+    button {
+        background: #e1306c;
+        color: white;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 7px;
+        cursor: pointer;
+    }
+</style>
 
 <form method="post" enctype="multipart/form-data">
 
@@ -49,13 +46,13 @@
     <button type="submit">Faylni saqlash</button>
 
 </form>
+
 <br>
+
 <a href="{% url 'file' %}">
     <button>
         orqaga
     </button>
 </a>
 
-
-</body>
-</html>
+{% endblock %}

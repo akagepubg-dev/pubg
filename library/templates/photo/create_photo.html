@@ -1,42 +1,34 @@
 
-<!DOCTYPE html>
-<html lang="uz">
-<head>
-    <meta charset="UTF-8">
-    <title>Create Photo</title>
+{% extends "base.html" %}
 
-    <style>
-        body {
-            background: #111;
-            color: white;
-            font-family: Arial;
-            padding: 30px;
-        }
+{% block title %}Create Photo{% endblock %}
 
-        .container {
-            max-width: 450px;
-            margin: 50px auto;
-            padding: 25px;
-            background: #222;
-            border-radius: 15px;
-        }
+{% block style %}
 
-        h1 {
-            text-align: center;
-        }
+.container {
+    max-width: 450px;
+    margin: 50px auto;
+    padding: 25px;
+    background: #222;
+    border-radius: 15px;
+}
 
-        button {
-            background: #e1306c;
-            color: white;
-            padding: 12px 25px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-    </style>
-</head>
+h1 {
+    text-align: center;
+}
 
-<body>
+button {
+    background: #e1306c;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+{% endblock %}
+
+{% block content %}
 
 <div class="container">
 
@@ -56,12 +48,10 @@
 
 </div>
 
-<a href="{% url 'photo' %}">
-    <button>
-        orqaga
-    </button>
-</a>
 <br>
 
-</body>
-</html>
+<a href="{% url 'photo' %}">
+    <button>Orqaga</button>
+</a>
+
+{% endblock %}
