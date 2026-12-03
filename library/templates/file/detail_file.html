@@ -1,0 +1,125 @@
+
+{% extends "base.html" %}
+
+{% block title %}File Detail{% endblock %}
+
+{% block content %}
+
+<style>
+.detail-container {
+    max-width: 700px;
+    margin: 50px auto;
+    padding: 35px;
+    background: #151515;
+    border: 1px solid #292929;
+    border-radius: 18px;
+    color: white;
+    text-align: center;
+    box-shadow: 0 10px 35px #0008;
+}
+
+.detail-container h1 {
+    color: #e1306c;
+    margin-bottom: 25px;
+}
+
+.file-box {
+    background: #222;
+    padding: 30px;
+    border-radius: 12px;
+    margin: 25px 0;
+}
+
+.file-icon {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.file-title {
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.detail-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.detail-buttons a,
+.detail-buttons button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 9px;
+    text-decoration: none;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.back-btn {
+    background: #444;
+}
+
+.download-btn {
+    background: #e1306c;
+}
+
+.delete-btn {
+    background: #dc2626;
+}
+
+.detail-buttons a:hover,
+.detail-buttons button:hover {
+    opacity: 0.8;
+}
+
+@media(max-width: 600px) {
+    .detail-container {
+        margin: 15px;
+        padding: 20px;
+    }
+}
+</style>
+
+<div class="detail-container">
+
+    <h1>📁 File Detail</h1>
+
+    <div class="file-box">
+
+        <div class="file-icon">📄</div>
+
+        <h2 class="file-title">{{ file.title }}</h2>
+
+        {% if file.file %}
+            <a href="{{ file.file.url }}" download class="download-btn"
+               style="display:inline-block; padding:12px 22px; border-radius:9px; color:white; text-decoration:none; background:#e1306c;">
+                ⬇ Faylni yuklab olish
+            </a>
+        {% else %}
+            <p>Fayl mavjud emas!</p>
+        {% endif %}
+
+    </div>
+
+    <div class="detail-buttons">
+
+        <a href="{% url 'file' %}" class="back-btn">
+            ← Orqaga
+        </a>
+
+        <form method="POST" action="{% url 'delete_file' file.pk %}">
+            {% csrf_token %}
+            <button class="delete-btn"
+                onclick="return confirm('Faylni o‘chirmoqchimisiz?')">
+                🗑 Delete
+            </button>
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

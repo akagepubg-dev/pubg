@@ -1,0 +1,140 @@
+
+{% extends "base.html" %}
+
+{% block title %}Video Detail{% endblock %}
+
+{% block content %}
+
+<style>
+    .detail-container {
+        max-width: 850px;
+        margin: 50px auto;
+        padding: 35px;
+        background: #151515;
+        border: 1px solid #292929;
+        border-radius: 18px;
+        color: white;
+        box-shadow: 0 10px 35px rgba(0,0,0,0.5);
+    }
+
+    .detail-container h1 {
+        text-align: center;
+        color: #e1306c;
+        margin-bottom: 30px;
+        font-size: 32px;
+    }
+
+    .video-title {
+        text-align: center;
+        font-size: 24px;
+        margin-bottom: 25px;
+        color: white;
+    }
+
+    .video-player {
+        width: 100%;
+        max-height: 450px;
+        background: black;
+        border-radius: 12px;
+        margin-bottom: 25px;
+    }
+
+    .video-description {
+        background: #202020;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 25px;
+        line-height: 1.7;
+        color: #ccc;
+    }
+
+    .detail-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .detail-buttons a,
+    .detail-buttons button {
+        display: inline-block;
+        padding: 12px 24px;
+        border: none;
+        border-radius: 9px;
+        text-decoration: none;
+        font-size: 15px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .back-btn {
+        background: #333;
+        color: white;
+    }
+
+    .back-btn:hover {
+        background: #555;
+    }
+
+    .delete-btn {
+        background: #dc2626;
+        color: white;
+    }
+
+    .delete-btn:hover {
+        background: #991b1b;
+    }
+
+    @media(max-width: 600px) {
+        .detail-container {
+            margin: 20px 10px;
+            padding: 20px;
+        }
+
+        .detail-container h1 {
+            font-size: 25px;
+        }
+    }
+</style>
+
+<div class="detail-container">
+
+    <h1>🎬 Video haqida</h1>
+
+    <h2 class="video-title">
+        {{ video.title }}
+    </h2>
+
+    {% if video.video %}
+        <video class="video-player" controls>
+            <source src="{{ video.video.url }}" type="video/mp4">
+            Brauzeringiz videoni qo'llab-quvvatlamaydi.
+        </video>
+    {% else %}
+        <p>Video mavjud emas!</p>
+    {% endif %}
+
+    <div class="video-description">
+        <h3>Video ma'lumotlari</h3>
+        <p>{{ video.description|default:"Video haqida ma'lumot yo'q." }}</p>
+    </div>
+
+    <div class="detail-buttons">
+
+        <a href="{% url 'video' %}" class="back-btn">
+            ← Orqaga
+        </a>
+
+        <form method="POST" action="{% url 'delete_video' video.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="delete-btn"
+                onclick="return confirm('Videoni o‘chirmoqchimisiz?')">
+                🗑 Delete Video
+            </button>
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

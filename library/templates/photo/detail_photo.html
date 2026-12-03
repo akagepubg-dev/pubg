@@ -1,0 +1,116 @@
+
+{% extends "base.html" %}
+
+{% block title %}Photo Detail{% endblock %}
+
+{% block content %}
+
+<style>
+.detail-container {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #151515;
+    border-radius: 18px;
+    color: white;
+    text-align: center;
+}
+
+.detail-container h1 {
+    color: #e1306c;
+    margin-bottom: 25px;
+}
+
+.photo-wrapper {
+    background: #080808;
+    padding: 15px;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+.photo-wrapper img {
+    max-width: 100%;
+    max-height: 500px;
+    border-radius: 10px;
+}
+
+.photo-description {
+    background: #222;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.detail-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.detail-buttons a,
+.detail-buttons button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 9px;
+    text-decoration: none;
+    color: white;
+    cursor: pointer;
+}
+
+.back-btn {
+    background: #444;
+}
+
+.delete-btn {
+    background: #dc2626;
+}
+
+.detail-buttons button:hover,
+.detail-buttons a:hover {
+    opacity: 0.8;
+}
+
+@media(max-width: 600px) {
+    .detail-container {
+        margin: 15px;
+        padding: 20px;
+    }
+}
+</style>
+
+<div class="detail-container">
+
+    <h1>📸 Photo Detail</h1>
+
+    <h2>{{ photo.title }}</h2>
+
+    <div class="photo-wrapper">
+        {% if photo.photo %}
+            <img src="{{ photo.photo.url }}" alt="{{ photo.title }}">
+        {% else %}
+            <p>Rasm mavjud emas!</p>
+        {% endif %}
+    </div>
+
+    <div class="photo-description">
+        {{ photo.description|default:"Rasm haqida ma'lumot yo'q." }}
+    </div>
+
+    <div class="detail-buttons">
+
+        <a href="{% url 'photo' %}" class="back-btn">
+            ← Orqaga
+        </a>
+
+        <form method="POST" action="{% url 'delete_photo' photo.pk %}">
+            {% csrf_token %}
+            <button class="delete-btn" onclick="return confirm('Rasmni o‘chirasizmi?')">
+                🗑 Delete
+            </button>
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,72 @@
+
+{% extends "base.html" %}
+
+{% block title %}Detail Audio{% endblock %}
+
+{% block content %}
+
+<style>
+    .audio-container {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 25px;
+    }
+
+    .audio-card {
+        background: #222;
+        padding: 25px;
+        margin-bottom: 20px;
+        border-radius: 15px;
+        color: white;
+    }
+
+    .audio-card h2 {
+        margin-bottom: 15px;
+    }
+
+    .delete-btn {
+        background: #e1306c;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 9px;
+        cursor: pointer;
+        font-size: 16px;
+        margin-top: 15px;
+    }
+
+    .delete-btn:hover {
+        background: #b91c50;
+    }
+</style>
+
+<div class="audio-container">
+
+    <h1>Audio ma'lumotlari</h1>
+
+    {% for i in audios %}
+    <div class="audio-card">
+
+        <h2>{{ i.title }}</h2>
+
+        {% if i.audio %}
+            <audio controls>
+                <source src="{{ i.audio.url }}">
+            </audio>
+        {% else %}
+            <p>Qo'shiq yuklanmagan!</p>
+        {% endif %}
+
+        <form method="POST" action="{% url 'delete_audio' i.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="delete-btn">
+                O'chirish
+            </button>
+        </form>
+
+    </div>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

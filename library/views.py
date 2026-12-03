@@ -1,8 +1,6 @@
-
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect,get_object_or_404
 from django.views import View
-
 from .models import Audio, Video, File, Photo
 from .forms import AudioForm, VideoForm, FileForm, PhotoForm
 
@@ -18,8 +16,13 @@ class AudioView(LoginRequiredMixin, View):
         return render(request, 'audio/audio.html', {
             'audios': audios
         })
+class DetailAudioView(LoginRequiredMixin, View):
+    def get(self, request, pk):
+        audio = get_object_or_404(Audio, pk=pk)
 
-
+        return render(request, 'audio/detail_audio.html', {
+            'audio': audio
+        })
 class CreateAudioView(LoginRequiredMixin, View):
     def get(self, request):
         form = AudioForm()
@@ -36,7 +39,11 @@ class CreateAudioView(LoginRequiredMixin, View):
         return render(request, 'audio/create_audio.html', {
             'form': form
         })
-
+class DeleteAudioView(View):
+    def post(self, request, pk):
+        audio = get_object_or_404(Audio, pk=pk)
+        audio.delete()
+        return redirect('detail_audio')
 
 class VideoView(View):
     def get(self, request):
@@ -44,7 +51,15 @@ class VideoView(View):
         return render(request, 'video/videos.html', {
             'videos': videos
         })
+class DetailVideoView(LoginRequiredMixin, View):
+    def get(self, request, pk):
+        video = get_object_or_404(Video, pk=pk)
 
+        return render(
+            request,
+            'video/detail_video.html',
+            {'video': video}
+        )
 
 class CreateVideoView(LoginRequiredMixin, View):
     def get(self, request):
@@ -70,7 +85,13 @@ class FileView(View):
         return render(request, 'file/file.html', {
             'files': files
         })
+class DetailFileView(LoginRequiredMixin, View):
+    def get(self, request, pk):
+        file = get_object_or_404(File, pk=pk)
 
+        return render(request, 'file/detail_file.html', {
+            'file': file
+        })
 
 class CreateFileView(LoginRequiredMixin, View):
     def get(self, request):
@@ -97,7 +118,13 @@ class PhotoView(View):
         return render(request, 'photo/photo.html', {
             'photos': photos
         })
+class DetailPhotoView(LoginRequiredMixin, View):
+    def get(self, request, pk):
+        photo = get_object_or_404(Photo, pk=pk)
 
+        return render(request, 'photo/detail_photo.html', {
+            'photo': photo
+        })
 
 class CreatePhotoView(LoginRequiredMixin, View):
     def get(self, request):
