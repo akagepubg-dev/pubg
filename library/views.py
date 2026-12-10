@@ -16,7 +16,7 @@ class AudioView(LoginRequiredMixin, View):
         return render(request, 'audio/audio.html', {
             'audios': audios
         })
-class DetailAudioView(LoginRequiredMixin, View):
+class DetailAudioView(View):
     def get(self, request, pk):
         audio = get_object_or_404(Audio, pk=pk)
 
@@ -40,26 +40,24 @@ class CreateAudioView(LoginRequiredMixin, View):
             'form': form
         })
 class DeleteAudioView(View):
+    def get(self, request, pk):
+        audio = get_object_or_404(Audio, pk=pk)
+        return render(request, 'audio/delete_audio.html', {
+           'audio': audio
+        })
     def post(self, request, pk):
         audio = get_object_or_404(Audio, pk=pk)
         audio.delete()
-        return redirect('detail_audio')
+        return redirect('audio')
 
-class VideoView(View):
+
+
+class VideoView(LoginRequiredMixin ,View):
     def get(self, request):
         videos = Video.objects.all()
         return render(request, 'video/videos.html', {
             'videos': videos
         })
-class DetailVideoView(LoginRequiredMixin, View):
-    def get(self, request, pk):
-        video = get_object_or_404(Video, pk=pk)
-
-        return render(
-            request,
-            'video/detail_video.html',
-            {'video': video}
-        )
 
 class CreateVideoView(LoginRequiredMixin, View):
     def get(self, request):
@@ -77,20 +75,30 @@ class CreateVideoView(LoginRequiredMixin, View):
         return render(request, 'video/create_video.html', {
             'form': form
         })
+class DetailVideoView(View):
+    def get(self, request, pk):
+        video = get_object_or_404(Video, pk=pk)
+        return render(
+            request,
+            'video/detail_video.html',
+            {'video': video}
+        )
+class DeleteVideoView(View):
+    def get(self, request, pk):
+        video = get_object_or_404(Video, pk=pk)
+        return render(request, 'video/delete_video.html',
+                      {'video': video}
+                      )
+    def post(self, request, pk):
+        video = get_object_or_404(Video, pk=pk)
+        video.delete()
+        return redirect('video')
 
-
-class FileView(View):
+class FileView(LoginRequiredMixin ,View):
     def get(self, request):
         files = File.objects.all()
         return render(request, 'file/file.html', {
             'files': files
-        })
-class DetailFileView(LoginRequiredMixin, View):
-    def get(self, request, pk):
-        file = get_object_or_404(File, pk=pk)
-
-        return render(request, 'file/detail_file.html', {
-            'file': file
         })
 
 class CreateFileView(LoginRequiredMixin, View):
@@ -110,7 +118,26 @@ class CreateFileView(LoginRequiredMixin, View):
         return render(request, 'file/create_file.html', {
             'form': form
         })
+class DetailFileView(View):
+    def get(self, request, pk):
+        file = get_object_or_404(File, pk=pk)
+        return render(
+            request,
+            'file/detail_file.html',
+            {'file': file}
+        )
 
+class DeleteFileView(View):
+    def get(self, request, pk):
+        return render(
+            request,
+            'file/delete_file.html',
+            {'file': pk}
+        )
+    def post(self, request, pk):
+        file = get_object_or_404(File, pk=pk)
+        file.delete()
+        return redirect('file')
 
 class PhotoView(View):
     def get(self, request):
@@ -118,7 +145,7 @@ class PhotoView(View):
         return render(request, 'photo/photo.html', {
             'photos': photos
         })
-class DetailPhotoView(LoginRequiredMixin, View):
+class DetailPhotoView(View):
     def get(self, request, pk):
         photo = get_object_or_404(Photo, pk=pk)
 
@@ -143,3 +170,23 @@ class CreatePhotoView(LoginRequiredMixin, View):
         return render(request, 'photo/create_photo.html', {
             'form': form
         })
+class DetailPhoto(View):
+    def get(self, request, pk):
+        photo = get_object_or_404(Photo, pk=pk)
+        return request(
+            'photo/detail_photo.html',
+            {'photo': photo}
+
+        )
+class DeletePhotoView(View):
+    def get(self, request, pk):
+        photo = get_object_or_404(Photo, pk=pk)
+        return render(
+            request,
+            'photo/delete_photo.html',
+            {'photo': photo}
+        )
+    def post(self, request, pk):
+        photo = get_object_or_404(Photo, pk=pk)
+        photo.delete()
+        return redirect('photo')

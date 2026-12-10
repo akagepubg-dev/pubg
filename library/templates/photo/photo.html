@@ -43,7 +43,9 @@
 <h1>Barcha rasmlar ro'yxati</h1>
 
 {% for i in photos %}
-    <div class="photo-card">
+<a href="{% url 'detail_photo' i.pk %}">
+
+        <div class="photo-card">
         <h2>{{ i.title }}</h2>
 
         {% if i.photo %}
@@ -52,6 +54,7 @@
             <p>Rasm yuklanmagan!</p>
         {% endif %}
     </div>
+</a>
 {% empty %}
     <p>Hozircha rasmlar yo'q!</p>
 {% endfor %}

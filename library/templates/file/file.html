@@ -60,8 +60,8 @@
     <div class="files-list">
 
         {% for i in files %}
-
-        <div class="file-card">
+        <a href="{% url 'detail_file' i.pk %}">
+            <div class="file-card">
             <h3>📄 {{ i.title }}</h3>
 
             {% if i.file %}
@@ -72,6 +72,7 @@
                 <p>Fayl mavjud emas!</p>
             {% endif %}
         </div>
+        </a>
 
         {% empty %}
             <div class="empty">

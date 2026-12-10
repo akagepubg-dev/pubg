@@ -118,7 +118,10 @@
     <ul class="videos">
 
         {% for i in videos %}
+
+
         <li class="video-card">
+        <a href="{% url 'detail_video' i.pk %}">
 
             <h3>{{ i.matn }}</h3>
 
@@ -133,8 +136,11 @@
                 ⚠️ Video mavjud emas
             </div>
             {% endif %}
+        </a>
 
         </li>
+
+
 
         {% empty %}
         <li class="video-card">
